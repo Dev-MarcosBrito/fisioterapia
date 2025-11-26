@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fisioterapia Especializada & Reabilitação</title>
+
+    <!-- Google Fonts: Playfair Display (Luxo) + Inter (Moderno) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configurações Personalizadas do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        primary: '#064e3b',   /* Emerald 900 */
+                        secondary: '#d6d3d1', /* Stone 300 */
+                        accent: '#10b981',    /* Emerald 500 */
+                        background: '#fafaf9' /* Stone 50 */
+                    },
+                    boxShadow: {
+                        'soft': '0 20px 40px -15px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Estilos personalizados para animações e detalhes finos */
+        body {
+            background-color: #fafaf9;
+            color: #44403c;
+        }
+
+        /* Classe para animação de entrada (Fade In Up) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Efeito de vidro (Glassmorphism) */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Navbar transition */
+        #navbar {
+            transition: background-color 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        #navbar.scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+
+<body class="antialiased overflow-x-hidden">
+
+    <!-- Navegação -->
+    <nav id="navbar" class="fixed w-full z-50 py-6 transition-all duration-300">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-serif font-bold text-primary flex items-center gap-2">
+                <i data-lucide="activity" class="text-emerald-600"></i>
+                <span>Fisio<span class="text-emerald-600">Saúde</span></span>
+            </a>
+
+            <!-- Menu Desktop -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#sobre"
+                    class="text-stone-600 hover:text-primary transition font-medium text-sm tracking-wide uppercase">Sobre</a>
+                <a href="#servicos"
+                    class="text-stone-600 hover:text-primary transition font-medium text-sm tracking-wide uppercase">Especialidades</a>
+                <a href="#metodo"
+                    class="text-stone-600 hover:text-primary transition font-medium text-sm tracking-wide uppercase">Método</a>
+                <a href="#depoimentos"
+                    class="text-stone-600 hover:text-primary transition font-medium text-sm tracking-wide uppercase">Depoimentos</a>
+                <a href="https://wa.me/5500000000000"
+                    class="bg-primary hover:bg-emerald-800 text-white px-6 py-2.5 rounded-full transition-all duration-300 shadow-lg hover:shadow-emerald-900/20 font-medium text-sm flex items-center gap-2">
+                    <span>Agendar Consulta</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <!-- Menu Mobile Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-primary focus:outline-none">
+                <i data-lucide="menu" class="w-8 h-8"></i>
+            </button>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu"
+            class="hidden absolute top-full left-0 w-full bg-white shadow-xl border-t border-stone-100 md:hidden flex-col p-6 space-y-4">
+            <a href="#sobre" class="block text-stone-700 font-medium hover:text-primary">Sobre</a>
+            <a href="#servicos" class="block text-stone-700 font-medium hover:text-primary">Especialidades</a>
+            <a href="#metodo" class="block text-stone-700 font-medium hover:text-primary">Método</a>
+            <a href="#depoimentos" class="block text-stone-700 font-medium hover:text-primary">Depoimentos</a>
+            <a href="https://wa.me/5500000000000"
+                class="block text-center bg-primary text-white py-3 rounded-lg font-medium">Agendar Agora</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Capa) -->
+    <header class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-stone-100 -z-10 rounded-l-[10rem] hidden lg:block"></div>
+        <div class="absolute -bottom-20 -left-20 w-96 h-96 bg-emerald-50 rounded-full blur-3xl -z-10"></div>
+
+        <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+
+            <!-- Texto Hero -->
+            <div class="space-y-8 reveal active text-center lg:text-left">
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-100 text-emerald-800 text-xs font-semibold tracking-wider uppercase">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Atendimento Presencial e Domiciliar
+                </div>
+
+                <h1 class="text-5xl lg:text-7xl font-serif font-medium text-primary leading-[1.1]">
+                    Volte a se mover <br>
+                    <span class="italic text-emerald-600">sem dor.</span>
+                </h1>
+
+                <p class="text-lg text-stone-600 leading-relaxed max-w-lg mx-auto lg:mx-0 font-light">
+                    Fisioterapia de alto padrão e reabilitação funcional. Protocolos baseados em evidência científica,
+                    desenhados para devolver sua liberdade e autonomia.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+                    <a href="https://wa.me/5500000000000"
+                        class="bg-primary hover:bg-emerald-900 text-white px-8 py-4 rounded-full transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1 flex items-center justify-center gap-3 group">
+                        <span class="font-medium tracking-wide">Agendar Avaliação</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    <a href="#sobre"
+                        class="px-8 py-4 rounded-full border border-stone-300 text-stone-600 hover:border-primary hover:text-primary transition-all flex items-center justify-center font-medium">
+                        Conhecer Profissional
+                    </a>
+                </div>
+
+                <div
+                    class="pt-8 flex items-center justify-center lg:justify-start gap-8 text-stone-500 text-sm border-t border-stone-200 mt-8 max-w-md mx-auto lg:mx-0">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="check-circle-2" class="text-emerald-600 w-5 h-5"></i>
+                        <span>Método Comprovado</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="star" class="text-emerald-600 w-5 h-5"></i>
+                        <span>Excelência Clínica</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Imagem Hero -->
+            <div class="relative reveal delay-200 lg:h-[80vh] flex items-center justify-center">
+                <div
+                    class="relative w-full max-w-md lg:max-w-full aspect-[3/4] lg:aspect-auto lg:h-5/6 rounded-t-full rounded-b-[10rem] overflow-hidden shadow-2xl border-4 border-white">
+                    <img src="img/class.jfif" alt="Fisioterapia Especializada"
+                        class="w-full h-full object-cover hover:scale-105 transition duration-1000">
+
+                    <!-- Floating Card -->
+                    <div class="absolute bottom-10 left-0 right-0 mx-6 glass p-6 rounded-2xl shadow-soft">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-emerald-100 p-3 rounded-full text-emerald-700">
+                                <i data-lucide="shield-check" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-primary font-serif font-bold text-lg">Ambiente confortável</p>
+                                <p class="text-stone-500 text-sm">Atendimento personalizado e exclusivo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Seção Sobre (Design Assimétrico) -->
+    <section id="sobre" class="py-24 bg-white relative">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+
+                <!-- Imagem -->
+                <div class="lg:w-1/2 relative reveal">
+                    <div class="absolute top-4 -left-4 w-full h-full border border-emerald-200 rounded-lg -z-10"></div>
+                    <img src="img/profille.jpg" alt="Fisioterapeuta"
+                        class="w-full h-[500px] object-cover rounded-lg shadow-lg grayscale hover:grayscale-0 transition duration-700">
+                </div>
+
+                <!-- Conteúdo -->
+                <div class="lg:w-1/2 reveal">
+                    <h2 class="text-sm font-bold text-emerald-600 tracking-widest uppercase mb-2">A Profissional</h2>
+                    <h3 class="text-4xl lg:text-5xl font-serif text-primary mb-6">Tratamento humanizado, <br><span
+                            class="italic text-stone-400">focado em você.</span></h3>
+
+                    <div class="space-y-6 text-stone-600 text-lg font-light leading-relaxed">
+                        <p>
+                            Olá, sou <strong>[Nome do Profissional]</strong>. Minha abordagem une a precisão técnica da
+                            fisioterapia ortopédica com a visão integrativa da saúde.
+                        </p>
+                        <p class="border-l-2 border-emerald-500 pl-6 italic text-stone-500">
+                            "Não tratamos apenas a lesão, tratamos a pessoa. Meu objetivo é transformar sua dor em
+                            movimento e sua limitação em autonomia."
+                        </p>
+                        <p>
+                            Utilizo protocolos validados internacionalmente, adaptados para sua rotina e objetivos, seja
+                            para voltar a praticar esportes ou para viver um dia a dia sem desconfortos.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-8 mt-10">
+                        <div>
+                            <p class="text-4xl font-serif text-primary">10+</p>
+                            <p class="text-stone-500 text-sm uppercase tracking-wide mt-1">Anos de Experiência</p>
+                        </div>
+                        <div>
+                            <p class="text-4xl font-serif text-primary">500+</p>
+                            <p class="text-stone-500 text-sm uppercase tracking-wide mt-1">Pacientes Recuperados</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços (Grid Elegante) -->
+    <section id="servicos" class="py-24 bg-stone-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-20 reveal">
+                <h2 class="text-sm font-bold text-emerald-600 tracking-widest uppercase mb-2">Especialidades</h2>
+                <h3 class="text-4xl lg:text-5xl font-serif text-primary mb-6">Como podemos ajudar</h3>
+                <p class="text-stone-600 font-light text-lg">Uma abordagem completa para restaurar a funcionalidade do
+                    seu corpo.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div
+                    class="bg-white p-10 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 group cursor-pointer reveal border border-stone-100">
+                    <div
+                        class="w-14 h-14 bg-stone-100 rounded-full flex items-center justify-center mb-6 group-hover:bg-primary transition-colors duration-300">
+                        <i data-lucide="bone" class="text-stone-600 w-6 h-6 group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold text-primary mb-3">Ortopedia & Trauma</h4>
+                    <p class="text-stone-500 font-light leading-relaxed">Tratamento especializado para dores na coluna,
+                        hérnias, tendinites e lesões musculares.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div
+                    class="bg-white p-10 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 group cursor-pointer reveal border border-stone-100 delay-100">
+                    <div
+                        class="w-14 h-14 bg-stone-100 rounded-full flex items-center justify-center mb-6 group-hover:bg-primary transition-colors duration-300">
+                        <i data-lucide="activity" class="text-stone-600 w-6 h-6 group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold text-primary mb-3">Pós-Cirúrgico</h4>
+                    <p class="text-stone-500 font-light leading-relaxed">Protocolos acelerados de recuperação para
+                        cirurgias, fraturas e próteses.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div
+                    class="bg-white p-10 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 group cursor-pointer reveal border border-stone-100 delay-200">
+                    <div
+                        class="w-14 h-14 bg-stone-100 rounded-full flex items-center justify-center mb-6 group-hover:bg-primary transition-colors duration-300">
+                        <i data-lucide="heart-pulse" class="text-stone-600 w-6 h-6 group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold text-primary mb-3">Pilates Terapêutico</h4>
+                    <p class="text-stone-500 font-light leading-relaxed">Fortalecimento profundo e reeducação postural
+                        para prevenção de lesões.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div
+                    class="bg-white p-10 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 group cursor-pointer reveal border border-stone-100">
+                    <div
+                        class="w-14 h-14 bg-stone-100 rounded-full flex items-center justify-center mb-6 group-hover:bg-primary transition-colors duration-300">
+                        <i data-lucide="zap" class="text-stone-600 w-6 h-6 group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold text-primary mb-3">Dores Crônicas</h4>
+                    <p class="text-stone-500 font-light leading-relaxed">Manejo integrativo para fibromialgia e dores
+                        persistentes.</p>
+                </div>
+
+                <!-- Card 5 -->
+                <div
+                    class="bg-white p-10 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 group cursor-pointer reveal border border-stone-100 delay-100">
+                    <div
+                        class="w-14 h-14 bg-stone-100 rounded-full flex items-center justify-center mb-6 group-hover:bg-primary transition-colors duration-300">
+                        <i data-lucide="user-check" class="text-stone-600 w-6 h-6 group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold text-primary mb-3">Fisioterapia Preventiva</h4>
+                    <p class="text-stone-500 font-light leading-relaxed">Melhore seu desempenho e evite lesões antes que
+                        elas aconteçam.</p>
+                </div>
+
+                <!-- Card 6 -->
+                <div
+                    class="bg-primary p-10 rounded-xl shadow-xl flex flex-col justify-center items-center text-center reveal delay-200">
+                    <h4 class="text-2xl font-serif font-bold text-white mb-4">Precisa de algo específico?</h4>
+                    <p class="text-emerald-100 mb-6 font-light">Entre em contato para discutirmos seu caso
+                        individualmente.</p>
+                    <a href="https://wa.me/5500000000000"
+                        class="bg-white text-primary px-6 py-3 rounded-full font-bold hover:bg-stone-100 transition shadow-lg w-full">Falar
+                        no WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Método (Linha do Tempo Minimalista) -->
+    <section id="metodo" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <h2 class="text-sm font-bold text-emerald-600 tracking-widest uppercase mb-2">Metodologia</h2>
+                    <h3 class="text-4xl lg:text-5xl font-serif text-primary mb-8">Seu caminho para a recuperação</h3>
+                    <p class="text-stone-600 text-lg font-light mb-8">
+                        Não acreditamos em receitas de bolo. Cada corpo conta uma história e exige um capítulo único de
+                        recuperação.
+                    </p>
+                    <a href="https://wa.me/5500000000000"
+                        class="inline-flex items-center text-primary font-bold border-b border-primary pb-1 hover:text-emerald-700 hover:border-emerald-700 transition">
+                        Começar minha jornada <i data-lucide="arrow-right" class="ml-2 w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <div class="space-y-8 reveal">
+                    <!-- Passo 1 -->
+                    <div class="flex gap-6 group">
+                        <div class="flex flex-col items-center">
+                            <div
+                                class="w-10 h-10 rounded-full border-2 border-emerald-200 text-primary font-serif font-bold flex items-center justify-center group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all">
+                                1</div>
+                            <div class="h-full w-px bg-stone-200 my-2"></div>
+                        </div>
+                        <div class="pb-8">
+                            <h4 class="text-xl font-bold text-primary mb-2">Avaliação Biomecânica</h4>
+                            <p class="text-stone-500 font-light">Análise profunda da causa da dor, não apenas dos
+                                sintomas.</p>
+                        </div>
+                    </div>
+
+                    <!-- Passo 2 -->
+                    <div class="flex gap-6 group">
+                        <div class="flex flex-col items-center">
+                            <div
+                                class="w-10 h-10 rounded-full border-2 border-emerald-200 text-primary font-serif font-bold flex items-center justify-center group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all">
+                                2</div>
+                            <div class="h-full w-px bg-stone-200 my-2"></div>
+                        </div>
+                        <div class="pb-8">
+                            <h4 class="text-xl font-bold text-primary mb-2">Plano Personalizado</h4>
+                            <p class="text-stone-500 font-light">Estratégia traçada especificamente para sua rotina e
+                                objetivos.</p>
+                        </div>
+                    </div>
+
+                    <!-- Passo 3 -->
+                    <div class="flex gap-6 group">
+                        <div class="flex flex-col items-center">
+                            <div
+                                class="w-10 h-10 rounded-full border-2 border-emerald-200 text-primary font-serif font-bold flex items-center justify-center group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all">
+                                3</div>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-primary mb-2">Tratamento & Autonomia</h4>
+                            <p class="text-stone-500 font-light">Terapia manual, exercícios e educação para você manter
+                                os resultados.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section id="depoimentos" class="py-24 bg-stone-100 relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute -top-20 -right-20 w-96 h-96 bg-emerald-100 rounded-full blur-3xl opacity-50"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <h2 class="text-4xl font-serif text-primary text-center mb-16">Histórias de Sucesso</h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Depoimento 1 -->
+                <div class="bg-white p-8 rounded-tr-3xl rounded-bl-3xl shadow-sm reveal">
+                    <div class="flex text-amber-400 mb-4 gap-1">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-stone-600 italic mb-6 leading-relaxed">"Cheguei sem conseguir andar direito. Hoje
+                        volto a correr. A atenção aos detalhes e o carinho no atendimento fizeram toda a diferença."</p>
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="w-10 h-10 bg-stone-200 rounded-full flex items-center justify-center text-stone-500 font-bold font-serif">
+                            A</div>
+                        <div>
+                            <p class="font-bold text-primary">Ana P.</p>
+                            <p class="text-xs text-stone-400 uppercase">Pós-Operatório</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Depoimento 2 -->
+                <div
+                    class="bg-white p-8 rounded-tr-3xl rounded-bl-3xl shadow-sm reveal delay-100 scale-105 border border-emerald-100 relative">
+                    <div
+                        class="absolute -top-3 -right-3 bg-primary text-white text-xs px-3 py-1 rounded-full uppercase tracking-wider">
+                        Destaque</div>
+                    <div class="flex text-amber-400 mb-4 gap-1">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-stone-600 italic mb-6 leading-relaxed">"O Pilates terapêutico mudou minha relação com
+                        meu corpo. Profissional extremamente competente e acolhedora. Confiança total!"</p>
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="w-10 h-10 bg-stone-200 rounded-full flex items-center justify-center text-stone-500 font-bold font-serif">
+                            J</div>
+                        <div>
+                            <p class="font-bold text-primary">João M.</p>
+                            <p class="text-xs text-stone-400 uppercase">Pilates Terapêutico</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Depoimento 3 -->
+                <div class="bg-white p-8 rounded-tr-3xl rounded-bl-3xl shadow-sm reveal delay-200">
+                    <div class="flex text-amber-400 mb-4 gap-1">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-stone-600 italic mb-6 leading-relaxed">"Sofria com dores nas costas há anos. O
+                        diagnóstico foi preciso e o tratamento eficaz. Recomendo de olhos fechados."</p>
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="w-10 h-10 bg-stone-200 rounded-full flex items-center justify-center text-stone-500 font-bold font-serif">
+                            M</div>
+                        <div>
+                            <p class="font-bold text-primary">Marcos R.</p>
+                            <p class="text-xs text-stone-400 uppercase">Coluna Vertebral</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Localização & CTA Final -->
+    <section class="py-24 bg-primary text-white relative overflow-hidden">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div>
+                    <h2 class="text-4xl font-serif mb-8">Localização & Contato</h2>
+                    <div class="space-y-6 text-emerald-100 font-light text-lg">
+                        <div class="flex items-start gap-4">
+                            <i data-lucide="map-pin" class="w-6 h-6 mt-1 text-emerald-400"></i>
+                            <div>
+                                <p class="font-bold text-white mb-1">Consultório</p>
+                                <p>[Endereço Completo da Clínica]</p>
+                                <p class="text-sm mt-1 opacity-70">Estacionamento no local</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i data-lucide="clock" class="w-6 h-6 mt-1 text-emerald-400"></i>
+                            <div>
+                                <p class="font-bold text-white mb-1">Horários</p>
+                                <p>Segunda a Sexta: 08h às 19h</p>
+                                <p>Sábado: 08h às 12h</p>
+                            </div>
+                        </div>
+                        <div class="pt-8">
+                            <a href="https://wa.me/5500000000000"
+                                class="inline-block bg-white text-primary px-10 py-4 rounded-full font-bold text-lg hover:bg-stone-100 transition shadow-lg">
+                                Agendar via WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mapa Estilizado (Imagem) -->
+
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d37802.3784970868!2d-52.22925134876161!3d-3.2081116945118517!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x92923812499d6595%3A0x86dcffd58f00f2f1!2sAltamira%2C%20PA!5e1!3m2!1spt-BR!2sbr!4v1764170607761!5m2!1spt-BR!2sbr"
+                    width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-emerald-950 text-emerald-100/60 py-12 border-t border-emerald-900">
+        <div class="container mx-auto px-6 text-center text-sm">
+            <p class="font-serif text-lg text-white mb-4">Fisio<span class="text-emerald-500">Saúde</span></p>
+            <p>&copy; 2024 [Nome da Profissional]. Todos os direitos reservados.</p>
+            <p class="mt-2">CREFITO: 000000-F</p>
+        </div>
+    </footer>
+
+    <!-- Botão Flutuante WhatsApp -->
+    <a href="https://wa.me/5500000000000" target="_blank"
+        class="fixed bottom-8 right-8 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-2xl transition-all hover:-translate-y-1 hover:shadow-green-900/30 z-50 flex items-center justify-center group">
+        <i data-lucide="message-circle" class="w-7 h-7"></i>
+        <span
+            class="absolute right-full mr-4 bg-white text-stone-800 px-4 py-2 rounded-xl text-sm font-bold shadow-xl whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+            Agende agora
+        </span>
+    </a>
+
+    <!-- Scripts JS -->
+    <script>
+        // Inicializar ícones Lucide
+        lucide.createIcons();
+
+        // Menu Mobile Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+
+        // Fechar menu ao clicar em link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            });
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll Animation (Fade In Up)
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 100;
+
+            revealElements.forEach((reveal) => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        // Trigger once on load
+        revealOnScroll();
+    </script>
+</body>
+
+</html>
